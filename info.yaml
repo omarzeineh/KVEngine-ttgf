@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title:        "Mixed-Precision KV Cache and Attention Engine"      # Project title
-  author:       "Yousif"      # Your name
+  author:       "OmarZaineh"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Attention micro-engine with a KV cache that stores keys and values at different precisions and compresses tokens as they age"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
