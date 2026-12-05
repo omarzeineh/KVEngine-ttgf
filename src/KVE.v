@@ -260,6 +260,26 @@ always @(posedge clk) begin
         count          <= 0;
         div_phase      <= 1'b0;
         saturated      <= 1'b0;
+        input_buffer   <= 0;
+        max_score      <= 0;
+        sum            <= 0;
+        acc            <= 0;
+        bitcnt         <= 0;
+        rem            <= 0;
+        quo            <= 0;
+        neg            <= 1'b0;
+        // every register is cleared, including the cache, so gate-level simulation has no
+        // unknown values (empty slots are already excluded by count)
+        for (i = 0; i < num_tokens; i = i + 1)
+            scores[i] <= 0;
+        for (i = 0; i < H; i = i + 1) begin
+            new_keys[i] <= 0;
+            new_vals[i] <= 0;
+        end
+        for (i = 0; i < num_tokens - H; i = i + 1) begin
+            old_keys[i] <= 0;
+            old_vals[i] <= 0;
+        end
     end
     else if ((ready || done) && start) begin
         stage          <= 3'd1;
