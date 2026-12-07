@@ -33,7 +33,8 @@ CCEN 621/785, Project 16. Author: Omar Zaineh.
 | Output error vs floating-point attention (MAE, ±1 scale) | 0.013 |
 | Fixed INT4 baseline (Python model, 32 bits per token) | 0.019 |
 | Cache storage per token | 48 bits (64 for a plain INT8 cache) |
-| Cycles per query, last query byte to DONE | 66 |
+| Compute cycles per query (BUSY) | 68 |
+| Latency, last query strobe edge to DONE | 72 cycles (7.2 µs at 10 MHz) |
 | Standard-cell area | 96,598 µm² |
 | Utilisation, cells / core | 89% |
 | Gross utilisation, cells / die (112,783 µm²) | 85.6% |

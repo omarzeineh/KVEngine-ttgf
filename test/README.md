@@ -1,46 +1,45 @@
-# Sample testbench for a Tiny Tapeout project
+# Tests for tt_um_KVE
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
+The cocotb tests in [test.py](test.py) drive the design through the Tiny Tapeout pins only, so the same tests run on the RTL and on the gate-level netlist. Every output byte and the saturation flag of every decode step are compared with the bit-accurate Python model in [kve_model.py](kve_model.py). A monitor also checks the status pins and the bus direction on every falling clock edge.
 
-## Setting up
+## Files
 
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
+| File | Contents |
+|---|---|
+| `test.py` | the 11 cocotb tests and the pin-protocol helpers |
+| `kve_model.py` | bit-accurate Python model of `KVE.v` and the floating-point reference |
+| `tb.v` | testbench that instantiates `tt_um_KVE` |
+| `Makefile` | RTL and gate-level simulation setup |
+| `requirements.txt` | Python packages (cocotb, pytest) |
+| `tb.gtkw` | GTKWave view of the main signals |
 
 ## How to run
 
-To run the RTL simulation:
+Requires Python 3 and Icarus Verilog.
 
 ```sh
+pip install -r requirements.txt
 make -B
 ```
 
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
+The run should end with `TESTS=11 PASS=11 FAIL=0`. `test_metrics` also logs the output error against floating-point attention, the latency per query and the cache bits per token.
 
-Then run:
-
-```sh
-make -B GATES=yes
-```
-
-If you wish to save the waveform in VCD format instead of FST format, edit tb.v to use `$dumpfile("tb.vcd");` and then run:
+To run the gate-level simulation, first harden the project, then copy the netlist and point `PDK_ROOT` at the PDK:
 
 ```sh
-make -B FST=
+cp ../runs/wokwi/final/pnl/tt_um_KVE.pnl.v gate_level_netlist.v
+make -B GATES=yes PDK_ROOT=<path to the PDK>
 ```
 
-This will generate `tb.vcd` instead of `tb.fst`.
+GitHub Actions runs the RTL tests on every push and the gate-level tests after the GDS build.
 
-## How to view the waveform file
-
-Using GTKWave
+## Viewing the waveforms
 
 ```sh
 gtkwave tb.fst tb.gtkw
 ```
 
-Using Surfer
+or
 
 ```sh
 surfer tb.fst

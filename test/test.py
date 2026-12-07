@@ -284,11 +284,11 @@ async def test_metrics(dut):
         hist = ([(kb, vb)] + hist)[:N]
         ref = float_attention(hist, qb, DIM)
         errs += [abs(o - r) / 128 for o, r in zip(out, ref)]
-        cyc.append(cycles)
+        cyc.append(cycles + 6)                    # wait_done starts after the last strobe's 3 high + 3 low clocks
     h = N // 2
     bits = (h * DIM * (CFG["nkp"] + CFG["nvp"]) + (N - h) * DIM * (CFG["okp"] + CFG["ovp"])) / N
     mae = sum(errs) / len(errs)
     dut._log.info(f"[{CFG_NAME}] output MAE vs float attention = {mae:.4f} (values in [-1, 1])")
-    dut._log.info(f"[{CFG_NAME}] cycles from last query byte to done = {max(cyc)} (includes 2-cycle strobe sync)")
+    dut._log.info(f"[{CFG_NAME}] cycles from the last query strobe edge to done = {max(cyc)} (68 compute cycles + synchroniser)")
     dut._log.info(f"[{CFG_NAME}] cache data bits per token = {bits:.1f}")
     assert mae < 0.06, "output error larger than expected"

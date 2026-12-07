@@ -32,7 +32,7 @@ Fixed configuration:
 2. **Weights:** w = 2^(−κ·(max − score)), with κ = log₂e/√d. The fractional part comes from a 16-entry lookup table and the integer part is applied as a shift. Empty slots after reset are excluded.
 3. **Output:** Σw·v for each element, divided by Σw with a rounded shift-and-subtract divider.
 
-One step takes 66 clock cycles of compute after the last query byte.
+One step takes 68 clock cycles of compute. DONE goes high 72 cycles after the rising edge of the last query strobe.
 
 **Stages** (reported on uo_out[2:0]):
 
@@ -72,7 +72,7 @@ For each decode step:
 1. Pulse ui[1] once to start. The stage becomes 1.
 2. Write 12 bytes, one per ui[1] pulse. For each byte, set uio[7:0] first, then pulse ui[1]. Send the 4 key bytes, then the 4 value bytes, then the 4 query bytes, element 0 first, all as two's-complement int8.
 3. Release the uio bus, i.e. stop driving it.
-4. Wait for DONE (uo[3] = 1). BUSY is high while the engine computes, about 66 cycles.
+4. Wait for DONE (uo[3] = 1). BUSY is high while the engine computes, for 68 cycles.
 5. Read uo[6] if you want the saturation flag for this step.
 6. Read 4 output bytes. Read uio[7:0], then pulse ui[0], and repeat 4 times (element 0 first). After the 4th pulse the engine returns to stage 0 and the bus goes back to input.
 
